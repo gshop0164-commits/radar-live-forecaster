@@ -56,7 +56,7 @@ SIGMA = 0.66
 NOTHING_THR = 0.915
 QUIET_THR = 1.005
 VIRAL_THR = 1.13
-PROB_THR = {"quiet": 0.15, "normal": 0.08, "viral": 0.05}
+PROB_THR = {"quiet": 0.15, "normal": 0.05, "viral": 0.05}
 N_MAX = {"quiet": 3, "normal": 8, "viral": 10}
 YOUNG_CAP = 1000.0
 ELIGIBLE_VISITS = 25000
@@ -152,7 +152,7 @@ def breakout_probability(game, drift):
         + B_S14 * s14e
         + B_S7HI * max(0.0, s7e - 0.25)
         + B_LOGFAVR * math.log(max(favr, 0.005))
-        + B_SESS * game.get("avg_session_min", 0.0)
+        + B_SESS * min(game.get("avg_session_min", 0.0), 30.0)
         + B_DRIFT * drift
         + B_YOUNG * young_w
         + B_YOUNGLVL * young_w * ll
